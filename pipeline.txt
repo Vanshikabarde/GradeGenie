@@ -1,0 +1,805 @@
+# GradeGenie — Complete AI + Data Pipeline
+
+# Smart Student Performance Analyzer
+
+---
+
+# 1. MASTER PIPELINE ARCHITECTURE
+
+```text id="8knz4f"
+                ┌──────────────────────┐
+                │   Academic Dataset   │
+                │   CSV / XLSX Upload  │
+                └──────────┬───────────┘
+                           │
+                           ▼
+                ┌──────────────────────┐
+                │   Validation Layer   │
+                │ • File Validation    │
+                │ • Schema Validation  │
+                │ • Duplicate Check    │
+                │ • Missing Values     │
+                └──────────┬───────────┘
+                           │
+                           ▼
+                ┌──────────────────────┐
+                │   Data Cleaning      │
+                │ • Normalize Data     │
+                │ • Remove Invalids    │
+                │ • Type Conversion    │
+                └──────────┬───────────┘
+                           │
+                           ▼
+                ┌──────────────────────┐
+                │ MongoDB Storage Layer│
+                └──────────┬───────────┘
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+
+┌───────────────┐ ┌────────────────┐ ┌────────────────┐
+│ Analytics     │ │ ML Prediction  │ │ RAG Embedding  │
+│ Engine        │ │ Pipeline       │ │ Pipeline       │
+└──────┬────────┘ └──────┬─────────┘ └──────┬─────────┘
+       │                 │                  │
+       ▼                 ▼                  ▼
+
+┌───────────────┐ ┌────────────────┐ ┌────────────────┐
+│ AI Insights   │ │ Risk Detection │ │ Vector Storage │
+│ Generation    │ │ Engine         │ │ FAISS DB       │
+└──────┬────────┘ └──────┬─────────┘ └──────┬─────────┘
+       │                 │                  │
+       └─────────────────┼──────────────────┘
+                         ▼
+
+              ┌────────────────────────┐
+              │ AI Dashboard + Chatbot │
+              └────────────────────────┘
+```
+
+---
+
+# 2. COMPLETE DATA INGESTION PIPELINE
+
+# PURPOSE
+
+Convert:
+
+```text id="d3jlwm"
+Raw CSV Data
+       ↓
+Clean Structured Academic Intelligence
+```
+
+---
+
+# PIPELINE FLOW
+
+```text id="jlwm0r"
+CSV Upload
+    ↓
+File Validation
+    ↓
+Schema Validation
+    ↓
+Data Cleaning
+    ↓
+Duplicate Detection
+    ↓
+Data Transformation
+    ↓
+Database Storage
+```
+
+---
+
+# STEP 1 — FILE VALIDATION
+
+# INPUT
+
+```text id="jlwm6w"
+student_data.csv
+```
+
+---
+
+# VALIDATION CHECKS
+
+| Check      | Purpose          |
+| ---------- | ---------------- |
+| File Type  | CSV/XLSX only    |
+| File Size  | prevent overload |
+| Encoding   | UTF-8            |
+| Empty File | reject invalid   |
+
+---
+
+# OUTPUT
+
+```text id="2x1f8y"
+Valid File
+OR
+Validation Error
+```
+
+---
+
+# STEP 2 — SCHEMA VALIDATION
+
+# REQUIRED COLUMNS
+
+| Column        | Required |
+| ------------- | -------- |
+| Name          | Yes      |
+| Roll No       | Yes      |
+| Attendance    | Yes      |
+| Subject Marks | Yes      |
+
+---
+
+# VALIDATION ENGINE
+
+Checks:
+
+* missing columns
+* invalid values
+* wrong data types
+
+---
+
+# EXAMPLE ERROR
+
+```text id="jlwm2s"
+Invalid attendance value at Row 12
+```
+
+---
+
+# STEP 3 — DATA CLEANING PIPELINE
+
+# CLEANING OPERATIONS
+
+| Operation         | Purpose           |
+| ----------------- | ----------------- |
+| Null Removal      | prevent crashes   |
+| Type Conversion   | strings → numbers |
+| Range Validation  | marks 0–100       |
+| Duplicate Removal | clean DB          |
+
+---
+
+# EXAMPLE
+
+BEFORE:
+
+```text id="jlwm5y"
+Attendance = "N/A"
+Marks = "abc"
+```
+
+AFTER:
+
+```text id="u7bd0g"
+Rejected as invalid
+```
+
+---
+
+# STEP 4 — DATA TRANSFORMATION
+
+Convert CSV rows into:
+
+# structured MongoDB documents
+
+---
+
+# TRANSFORMATION FLOW
+
+```text id="jlwm8r"
+CSV Row
+    ↓
+JSON Object
+    ↓
+Mongoose Schema
+    ↓
+MongoDB Document
+```
+
+---
+
+# FINAL DOCUMENT
+
+```js id="jlwm7u"
+{
+  name: "Rahul",
+  attendance: 72,
+  subjects: [
+    {
+      name: "Maths",
+      marks: 81
+    }
+  ]
+}
+```
+
+---
+
+# STEP 5 — DATABASE STORAGE PIPELINE
+
+```text id="jlwm9v"
+Validated Data
+      ↓
+Mongoose Models
+      ↓
+MongoDB Collections
+      ↓
+Indexed Records
+```
+
+---
+
+# 3. ANALYTICS PIPELINE
+
+# PURPOSE
+
+Generate:
+
+* KPIs
+* trends
+* correlations
+* institution intelligence
+
+---
+
+# PIPELINE FLOW
+
+```text id="jlwm3p"
+MongoDB Data
+      ↓
+Aggregation Engine
+      ↓
+Statistical Analysis
+      ↓
+Trend Detection
+      ↓
+Visualization Data
+      ↓
+Dashboard Rendering
+```
+
+---
+
+# ANALYTICS MODULES
+
+| Module                | Purpose             |
+| --------------------- | ------------------- |
+| Attendance Analytics  | attendance patterns |
+| Subject Analytics     | weak subjects       |
+| Trend Analytics       | score movement      |
+| Performance Analytics | average performance |
+
+---
+
+# KPI GENERATION PIPELINE
+
+```text id="jlwm0b"
+Student Records
+      ↓
+Aggregation Queries
+      ↓
+KPI Calculations
+      ↓
+Dashboard KPI Cards
+```
+
+---
+
+# GENERATED KPIs
+
+* average marks
+* attendance %
+* risk students
+* pass/fail ratio
+
+---
+
+# 4. MACHINE LEARNING PIPELINE
+
+MOST IMPORTANT PIPELINE.
+
+---
+
+# PURPOSE
+
+Predict:
+
+* future scores
+* academic risks
+* decline probability
+
+---
+
+# COMPLETE ML FLOW
+
+```text id="jlwm4o"
+Student Data
+      ↓
+Preprocessing
+      ↓
+Feature Engineering
+      ↓
+Model Training
+      ↓
+Prediction Engine
+      ↓
+Risk Classification
+      ↓
+Prediction Storage
+```
+
+---
+
+# STEP 1 — PREPROCESSING
+
+# OPERATIONS
+
+| Operation        | Purpose      |
+| ---------------- | ------------ |
+| Normalize Scores | consistency  |
+| Handle Missing   | stable model |
+| Feature Scaling  | ML accuracy  |
+
+---
+
+# STEP 2 — FEATURE ENGINEERING
+
+Convert raw data into:
+
+# ML-ready intelligence
+
+---
+
+# FEATURES
+
+| Feature          | Weight |
+| ---------------- | ------ |
+| Attendance       | High   |
+| Avg Marks        | High   |
+| Assignment Score | Medium |
+| Trend Decline    | High   |
+
+---
+
+# EXAMPLE FEATURE VECTOR
+
+```text id="jlwm8b"
+[attendance, avg_marks, trend_score]
+```
+
+---
+
+# STEP 3 — MODEL TRAINING
+
+# INITIAL MODEL
+
+Linear Regression:
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"y = mx + b"}}
+
+---
+
+# TRAINING FLOW
+
+```text id="jlwm6q"
+Feature Dataset
+      ↓
+Train/Test Split
+      ↓
+Model Training
+      ↓
+Accuracy Evaluation
+      ↓
+Save Trained Model
+```
+
+---
+
+# STEP 4 — PREDICTION ENGINE
+
+```text id="jlwm9s"
+Student Features
+      ↓
+Trained ML Model
+      ↓
+Predicted Score
+```
+
+---
+
+# STEP 5 — RISK CLASSIFICATION
+
+# RULE ENGINE
+
+| Score    | Risk      |
+| -------- | --------- |
+| 80+      | Safe      |
+| 60–79    | Moderate  |
+| Below 60 | High Risk |
+
+---
+
+# FINAL OUTPUT
+
+```text id="jlwm1w"
+Predicted Score: 74
+Risk Level: Moderate
+Confidence: 91%
+```
+
+---
+
+# 5. RAG PIPELINE
+
+VERY IMPORTANT AI PIPELINE.
+
+---
+
+# PURPOSE
+
+Give chatbot:
+
+# REAL CONTEXT
+
+Prevent hallucinations.
+
+---
+
+# COMPLETE RAG FLOW
+
+```text id="jlwm5r"
+Student Records
+      ↓
+Text Conversion
+      ↓
+Chunking
+      ↓
+Embedding Generation
+      ↓
+FAISS Vector Storage
+      ↓
+User Query
+      ↓
+Vector Similarity Search
+      ↓
+Context Retrieval
+      ↓
+Gemini Prompt Injection
+      ↓
+AI Response
+```
+
+---
+
+# STEP 1 — TEXT CONVERSION
+
+Convert structured data into:
+AI-readable text
+
+---
+
+# EXAMPLE
+
+```text id="jlwm7c"
+Rahul:
+Attendance 58%
+Maths 42
+Trend declining
+```
+
+---
+
+# STEP 2 — CHUNKING
+
+Split large datasets into:
+smaller semantic chunks
+
+---
+
+# STEP 3 — EMBEDDING GENERATION
+
+Using:
+
+* SentenceTransformers
+
+Convert:
+
+```text id="jlwm2n"
+Text → Vector Embeddings
+```
+
+---
+
+# STEP 4 — VECTOR STORAGE
+
+Store vectors in:
+
+# FAISS Database
+
+---
+
+# STEP 5 — QUERY RETRIEVAL
+
+User asks:
+
+```text id="jlwm4s"
+Which students are at highest risk?
+```
+
+---
+
+# SYSTEM FLOW
+
+```text id="jlwm9n"
+User Query
+      ↓
+Query Embedding
+      ↓
+FAISS Similarity Search
+      ↓
+Relevant Student Context
+      ↓
+Gemini Prompt
+```
+
+---
+
+# 6. CHATBOT PIPELINE
+
+MOST IMPORTANT FEATURE.
+
+---
+
+# COMPLETE CHAT FLOW
+
+```text id="jlwm3y"
+User Question
+      ↓
+Intent Detection
+      ↓
+Context Retrieval
+      ↓
+Prompt Builder
+      ↓
+Gemini API
+      ↓
+AI Response Formatter
+      ↓
+Chat UI Rendering
+```
+
+---
+
+# STEP 1 — INTENT DETECTION
+
+Identify:
+
+* risk query
+* prediction query
+* analytics query
+
+---
+
+# EXAMPLE
+
+```text id="jlwm6v"
+Who may fail exams?
+```
+
+Intent:
+
+```text id="jlwm1a"
+Risk Prediction Query
+```
+
+---
+
+# STEP 2 — CONTEXT BUILDING
+
+Fetch:
+
+* relevant students
+* trends
+* predictions
+
+---
+
+# STEP 3 — PROMPT ENGINEERING
+
+# FINAL PROMPT
+
+```text id="jlwm8m"
+You are GradeGenie AI.
+
+Analyze the provided student data
+and provide intelligent academic insights.
+```
+
+---
+
+# STEP 4 — GEMINI PROCESSING
+
+Gemini generates:
+
+* insights
+* recommendations
+* explanations
+
+---
+
+# STEP 5 — RESPONSE FORMATTING
+
+Convert AI output into:
+beautiful chat UI
+
+---
+
+# 7. AI INSIGHT GENERATION PIPELINE
+
+# PURPOSE
+
+Automatically generate:
+
+* risk alerts
+* academic insights
+* correlations
+
+---
+
+# FLOW
+
+```text id="jlwm5m"
+Student Data
+      ↓
+Analytics Engine
+      ↓
+Pattern Detection
+      ↓
+Gemini Insight Generation
+      ↓
+Insight Cards
+```
+
+---
+
+# EXAMPLE INSIGHTS
+
+```text id="jlwm4z"
+Students below 65% attendance
+show declining mathematics performance.
+```
+
+---
+
+# 8. DASHBOARD VISUALIZATION PIPELINE
+
+# PURPOSE
+
+Convert:
+raw intelligence
+→ visual storytelling
+
+---
+
+# FLOW
+
+```text id="jlwm0n"
+Analytics Data
+      ↓
+Chart Formatting
+      ↓
+Recharts Components
+      ↓
+Interactive Dashboard
+```
+
+---
+
+# VISUAL COMPONENTS
+
+| Visualization | Purpose      |
+| ------------- | ------------ |
+| Line Charts   | trends       |
+| Heatmaps      | risk         |
+| KPI Cards     | metrics      |
+| Pie Charts    | distribution |
+
+---
+
+# 9. REPORT GENERATION PIPELINE
+
+# PURPOSE
+
+Generate:
+professional AI reports
+
+---
+
+# FLOW
+
+```text id="jlwm9q"
+Student Data
+      ↓
+Prediction Results
+      ↓
+AI Summaries
+      ↓
+Chart Generation
+      ↓
+PDF Builder
+      ↓
+Export
+```
+
+---
+
+# REPORT CONTENTS
+
+* academic summary
+* predictions
+* charts
+* recommendations
+
+---
+
+# 10. COMPLETE EXECUTION PIPELINE
+
+# FULL SYSTEM PIPELINE
+
+```text id="jlwm7p"
+Dataset Upload
+       ↓
+Validation Engine
+       ↓
+Cleaning Pipeline
+       ↓
+MongoDB Storage
+       ↓
+Analytics Engine
+       ↓
+ML Prediction Pipeline
+       ↓
+Risk Classification
+       ↓
+RAG Embedding Pipeline
+       ↓
+Gemini AI Processing
+       ↓
+Dashboard Visualization
+       ↓
+Chatbot Intelligence
+       ↓
+PDF Report Generation
+```
+
+---
+
+# FINAL HACKATHON IMPACT
+
+This pipeline makes GradeGenie feel like:
+
+```text id="jlwm2p"
+AI Academic Operating System
+```
+
+NOT:
+
+```text id="jlwm1p"
+Student Marks Dashboard
+```
+
+Judges will feel:
+
+* enterprise architecture
+* real AI engineering
+* scalable design
+* production-ready thinking

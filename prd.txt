@@ -1,0 +1,815 @@
+# Product Requirements Document (PRD)
+
+# GradeGenie
+
+## Smart Student Performance Analyzer
+
+---
+
+# 1. Executive Summary
+
+## Product Name
+
+# **GradeGenie — Smart Student Performance Analyzer**
+
+---
+
+## Product Vision
+
+GradeGenie is an AI-powered academic intelligence platform designed to help educational institutions monitor, analyze, predict, and improve student performance through advanced analytics, machine learning, and conversational AI.
+
+The platform transforms raw academic records into actionable insights by identifying weak students early, generating AI-powered recommendations, predicting academic outcomes, and enabling educators to interact with student data using natural language.
+
+---
+
+# 2. Problem Statement
+
+Educational institutions still rely heavily on:
+
+* Manual performance tracking
+* Spreadsheet-based analysis
+* Delayed academic intervention
+* Generic student feedback systems
+
+Current systems fail to:
+
+* Predict academic decline early
+* Generate intelligent recommendations
+* Provide contextual AI insights
+* Reduce teacher workload
+* Enable conversational analytics
+
+As a result:
+
+* Weak students are identified too late
+* Teachers spend excessive time on reporting
+* Students receive non-personalized support
+* Institutions lack predictive visibility
+
+---
+
+# 3. Solution Overview
+
+GradeGenie solves these problems through:
+
+* Centralized academic analytics
+* AI-powered insights
+* Predictive performance modeling
+* LLM-powered chatbot assistance
+* Retrieval-Augmented Generation (RAG)
+* Real-time dashboard visualization
+
+The platform enables institutions to shift from:
+
+> Reactive academic management
+> to
+> Predictive academic intelligence.
+
+---
+
+# 4. Product Goals
+
+## Primary Goals
+
+* Detect academic risks early
+* Improve student performance visibility
+* Automate institutional reporting
+* Deliver personalized AI recommendations
+* Reduce manual analysis workload
+* Enable conversational access to analytics
+
+---
+
+# 5. Target Users
+
+# Primary Users
+
+## 1. Teachers
+
+### Needs
+
+* Monitor performance
+* Detect weak students
+* Generate reports
+* Understand academic trends
+
+---
+
+## 2. School/College Administrators
+
+### Needs
+
+* Institution-wide analytics
+* Batch comparisons
+* Attendance monitoring
+* Early risk alerts
+
+---
+
+## 3. Students (Future Scope)
+
+### Needs
+
+* Personalized feedback
+* Progress tracking
+* Study recommendations
+
+---
+
+# 6. Core Features
+
+# FEATURE 1 — Student Data Management
+
+## Description
+
+Centralized ingestion and management of academic records.
+
+---
+
+## Inputs
+
+* Student Name
+* Roll Number
+* Attendance
+* Subject Marks
+* Internal Scores
+* Assignment Scores
+* Semester/Class
+
+---
+
+## Supported Upload Formats
+
+* CSV
+* XLSX
+
+---
+
+## Functional Requirements
+
+### Upload System
+
+System should:
+
+* Accept CSV uploads
+* Validate data structure
+* Detect invalid entries
+* Prevent duplicates
+* Store records securely
+
+---
+
+## Validation Rules
+
+| Field        | Validation |
+| ------------ | ---------- |
+| Attendance   | 0–100      |
+| Marks        | 0–100      |
+| Student Name | Required   |
+| Roll Number  | Unique     |
+
+---
+
+# FEATURE 2 — AI Analytics Dashboard
+
+## Description
+
+Interactive institutional dashboard for academic intelligence.
+
+---
+
+# Dashboard Components
+
+## KPI Cards
+
+* Total Students
+* Average Performance
+* Attendance Rate
+* High-Risk Students
+
+---
+
+## Visualizations
+
+### Charts
+
+* Subject-wise performance graph
+* Attendance trends
+* Performance comparison
+* Risk distribution heatmap
+
+---
+
+## Filters
+
+* Class
+* Semester
+* Subject
+* Student
+* Risk Level
+
+---
+
+## Functional Requirements
+
+Dashboard should:
+
+* Update dynamically
+* Support filtering
+* Display AI summaries
+* Render performance trends in real time
+
+---
+
+# FEATURE 3 — AI Insight Engine
+
+## Description
+
+Generate contextual AI observations from student data.
+
+---
+
+# Insight Types
+
+## Student-Level Insights
+
+Example:
+
+> “Rahul demonstrates strong theoretical understanding but declining numerical performance.”
+
+---
+
+## Class-Level Insights
+
+Example:
+
+> “Class B attendance decreased by 10% over the last month.”
+
+---
+
+## Institutional Insights
+
+Example:
+
+> “Students with attendance below 70% consistently underperform in examinations.”
+
+---
+
+# AI Capabilities
+
+* Trend analysis
+* Comparative analysis
+* Weakness identification
+* Behavioral pattern recognition
+* Performance summarization
+
+---
+
+# FEATURE 4 — Predictive Performance Engine
+
+## Description
+
+Predict future academic outcomes using machine learning.
+
+---
+
+# Initial ML Model
+
+## Linear Regression
+
+Prediction Formula:
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"y = mx + b"}}
+
+---
+
+# Inputs
+
+* Attendance
+* Internal assessments
+* Assignment scores
+* Historical marks
+
+---
+
+# Outputs
+
+* Predicted final marks
+* Failure probability
+* Improvement trend
+* Academic risk score
+
+---
+
+# Risk Categories
+
+| Score  | Risk Level |
+| ------ | ---------- |
+| 0–30   | Safe       |
+| 31–60  | Moderate   |
+| 61–100 | High Risk  |
+
+---
+
+# FEATURE 5 — AI Academic Chatbot
+
+## Description
+
+Conversational AI assistant for academic analytics.
+
+---
+
+# Example Queries
+
+## Teacher Queries
+
+* “Which students are likely to fail?”
+* “Show students with attendance below 75%.”
+* “Who improved the most this semester?”
+
+---
+
+## Admin Queries
+
+* “Which department is underperforming?”
+* “Generate semester insights.”
+
+---
+
+# Functionalities
+
+* Natural language understanding
+* Data retrieval
+* AI reasoning
+* Recommendation generation
+
+---
+
+# FEATURE 6 — RAG (Retrieval-Augmented Generation)
+
+## Description
+
+Provide accurate contextual responses using retrieved institutional data.
+
+---
+
+# RAG Pipeline
+
+```text id="i2n3zc"
+User Query
+   ↓
+Retriever (FAISS)
+   ↓
+Relevant Student Data
+   ↓
+LLM Context Injection
+   ↓
+AI Response
+```
+
+---
+
+# Components
+
+## Vector Database
+
+* FAISS
+
+---
+
+## Embedding Models
+
+* SentenceTransformers
+  OR
+* Gemini Embeddings
+
+---
+
+## LLM
+
+* Gemini API
+
+---
+
+# FEATURE 7 — Smart Recommendation Engine
+
+## Description
+
+Provide AI-driven personalized improvement strategies.
+
+---
+
+# Recommendation Examples
+
+## Attendance Issue
+
+> “Increase attendance above 80% to improve academic consistency.”
+
+---
+
+## Weak Subject
+
+> “Practice numerical mathematics daily for improved analytical performance.”
+
+---
+
+## Behavioral Trend
+
+> “Performance improves significantly after assignment completion.”
+
+---
+
+# FEATURE 8 — Automated AI Report Generator
+
+## Description
+
+Generate downloadable academic reports.
+
+---
+
+# Report Contents
+
+* Student overview
+* Attendance analysis
+* Subject strengths/weaknesses
+* Risk indicators
+* AI-generated recommendations
+* Predicted outcomes
+
+---
+
+# Export Formats
+
+* PDF
+* CSV
+
+---
+
+# FEATURE 9 — Risk Detection System
+
+## Description
+
+Automatically identify academically vulnerable students.
+
+---
+
+# Detection Logic
+
+## High Risk
+
+* Attendance < 60%
+* Average marks < 40%
+
+---
+
+## Medium Risk
+
+* Declining trends
+* Inconsistent performance
+
+---
+
+## Low Risk
+
+* Stable/improving performance
+
+---
+
+# Output
+
+* Risk badges
+* Heatmaps
+* Alerts
+* AI intervention suggestions
+
+---
+
+# 7. User Experience Design
+
+# Design Language
+
+* Modern
+* Clean
+* AI-centric
+* Institutional-grade
+
+---
+
+# Dashboard Layout
+
+## Top Navigation
+
+* Dashboard
+* Students
+* Insights
+* Predictions
+* Chatbot
+
+---
+
+## Main Analytics Area
+
+* Charts
+* KPI cards
+* Risk analytics
+
+---
+
+## AI Sidebar
+
+* AI-generated insights
+* Alerts
+* Recommendations
+
+---
+
+# 8. Technical Architecture
+
+# Frontend
+
+## Recommended Stack
+
+* React.js
+* TailwindCSS
+* ShadCN UI
+
+---
+
+# Backend
+
+## Recommended
+
+* FastAPI
+
+---
+
+# Database
+
+## MVP
+
+* SQLite
+
+## Production
+
+* PostgreSQL
+
+---
+
+# AI Stack
+
+| Component  | Technology           |
+| ---------- | -------------------- |
+| LLM        | Gemini API           |
+| Vector DB  | FAISS                |
+| ML         | scikit-learn         |
+| Analytics  | pandas               |
+| Embeddings | SentenceTransformers |
+
+---
+
+# Deployment
+
+| Layer    | Platform |
+| -------- | -------- |
+| Frontend | Vercel   |
+| Backend  | Render   |
+| Database | Supabase |
+
+---
+
+# 9. Database Schema
+
+# Students Table
+
+| Column      | Type   |
+| ----------- | ------ |
+| student_id  | UUID   |
+| name        | String |
+| roll_number | String |
+| class       | String |
+| attendance  | Float  |
+
+---
+
+# Marks Table
+
+| Column     | Type   |
+| ---------- | ------ |
+| mark_id    | UUID   |
+| student_id | FK     |
+| subject    | String |
+| marks      | Float  |
+
+---
+
+# Predictions Table
+
+| Column          | Type   |
+| --------------- | ------ |
+| prediction_id   | UUID   |
+| student_id      | FK     |
+| predicted_score | Float  |
+| risk_level      | String |
+
+---
+
+# 10. API Endpoints
+
+# Upload APIs
+
+```http id="g7zv6n"
+POST /upload-csv
+```
+
+---
+
+# Student APIs
+
+```http id="a7d74t"
+GET /students
+GET /students/{id}
+```
+
+---
+
+# Prediction APIs
+
+```http id="rf92pi"
+POST /predict
+```
+
+---
+
+# Chatbot APIs
+
+```http id="q8l84r"
+POST /chat
+```
+
+---
+
+# Insights APIs
+
+```http id="4g31qk"
+GET /insights
+```
+
+---
+
+# 11. Security Requirements
+
+# Security Measures
+
+* Secure API endpoints
+* Input sanitization
+* Protected environment variables
+* Rate limiting
+* Secure database access
+
+---
+
+# 12. Non-Functional Requirements
+
+# Performance
+
+| Requirement      | Target  |
+| ---------------- | ------- |
+| Dashboard load   | < 2 sec |
+| AI response time | < 5 sec |
+| CSV upload       | < 5 sec |
+
+---
+
+# Scalability
+
+Support:
+
+* 10,000+ records
+
+---
+
+# Reliability
+
+* Graceful error handling
+* AI fallback responses
+* Validation systems
+
+---
+
+# 13. AI Prompt Engineering
+
+# System Prompt Example
+
+```text id="l7q2ql"
+You are GradeGenie AI, an academic intelligence assistant.
+Analyze student performance trends accurately.
+Provide concise and actionable recommendations.
+Use only retrieved institutional data.
+Avoid hallucinations.
+```
+
+---
+
+# 14. Competitive Advantages
+
+# Traditional Systems
+
+* Static dashboards
+* Manual reporting
+* No predictive intelligence
+
+---
+
+# GradeGenie Advantages
+
+* AI-powered analytics
+* Conversational querying
+* Early intervention system
+* Predictive performance engine
+* Personalized recommendations
+
+---
+
+# 15. Hackathon Differentiators
+
+# High-Impact Features
+
+* AI chatbot
+* Predictive analytics
+* RAG-based responses
+* AI-generated summaries
+* Risk heatmaps
+* Smart recommendations
+
+---
+
+# 16. Future Scope
+
+## Future Enhancements
+
+* Parent portal
+* Voice assistant
+* Mobile application
+* Real-time attendance integration
+* AI study planner
+* Multi-institution analytics
+
+---
+
+# 17. Demo Flow
+
+# Judge Presentation Flow
+
+## Step 1
+
+Upload student dataset
+
+---
+
+## Step 2
+
+Dashboard auto-generates analytics
+
+---
+
+## Step 3
+
+Show weak student detection
+
+---
+
+## Step 4
+
+Ask chatbot:
+
+> “Which students require immediate intervention?”
+
+---
+
+## Step 5
+
+Display predictions
+
+---
+
+## Step 6
+
+Generate AI report
+
+---
+
+# 18. Success Metrics
+
+| Metric                   | Target |
+| ------------------------ | ------ |
+| Prediction accuracy      | > 75%  |
+| AI response relevance    | High   |
+| Upload success rate      | > 95%  |
+| Dashboard responsiveness | Smooth |
+| Judge engagement         | Strong |
+
+---
+
+# 19. Final Pitch Statement
+
+> “GradeGenie transforms raw academic records into predictive intelligence using AI-powered analytics, conversational insights, and early-risk detection to help institutions proactively improve student success.”

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+python-dotenv
+langchain
+langchain-community
+langchain-core
+langchain-google-genai
+python-multipart
+pydantic
+google-generativeai
+openai

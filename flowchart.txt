@@ -1,0 +1,516 @@
+# GradeGenie — Complete System Flowcharts
+
+# Smart Student Performance Analyzer
+
+---
+
+# 1. MASTER SYSTEM FLOWCHART
+
+```text id="1jrlpk"
+┌────────────────────────────────────┐
+│            USER OPENS APP          │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│         LANDING PAGE LOADS         │
+│  AI Dashboard Preview Animation    │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│         USER UPLOADS CSV           │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│         FILE VALIDATION            │
+│  • Column Validation               │
+│  • Missing Value Check             │
+│  • Duplicate Detection             │
+│  • Data Sanitization               │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│      STORE DATA IN MONGODB         │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│      AI PROCESSING PIPELINE        │
+│  • Analytics Generation            │
+│  • Prediction Model Execution      │
+│  • Risk Classification             │
+│  • AI Insight Generation           │
+└────────────────────────────────────┘
+                 │
+                 ▼
+┌────────────────────────────────────┐
+│        DASHBOARD ACTIVATED         │
+└────────────────────────────────────┘
+                 │
+     ┌───────────┼───────────┐
+     ▼           ▼           ▼
+
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│Students  │ │Prediction│ │AI Chatbot│
+│Analytics │ │Engine    │ │Assistant │
+└──────────┘ └──────────┘ └──────────┘
+```
+
+---
+
+# 2. FRONTEND ARCHITECTURE FLOWCHART
+
+```text id="jv6rnf"
+┌────────────────────┐
+│     React App      │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│     App Routes     │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│    Main Layout     │
+│ Navbar + Sidebar   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────────────────────┐
+│               PAGES                │
+├────────────────────────────────────┤
+│ Dashboard                          │
+│ Students                           │
+│ Predictions                        │
+│ Insights                           │
+│ Chatbot                            │
+│ Reports                            │
+└────────────────────────────────────┘
+           │
+           ▼
+┌────────────────────────────────────┐
+│            COMPONENTS              │
+├────────────────────────────────────┤
+│ KPI Cards                          │
+│ Charts                             │
+│ Student Tables                     │
+│ Chat Windows                       │
+│ Prediction Cards                   │
+└────────────────────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│      SERVICES      │
+│ Axios API Calls    │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│   EXPRESS BACKEND  │
+└────────────────────┘
+```
+
+---
+
+# 3. BACKEND ARCHITECTURE FLOWCHART
+
+```text id="s6a75n"
+┌────────────────────┐
+│   CLIENT REQUEST   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│   EXPRESS ROUTES   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│    CONTROLLERS     │
+│ Request Handling   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│      SERVICES      │
+│ Business Logic     │
+└────────────────────┘
+           │
+    ┌──────┼──────┐
+    ▼      ▼      ▼
+
+┌────────┐ ┌──────────┐ ┌──────────┐
+│MongoDB │ │AI Service│ │Analytics │
+└────────┘ └──────────┘ └──────────┘
+```
+
+---
+
+# 4. CSV UPLOAD FLOWCHART
+
+```text id="52f15o"
+┌────────────────────┐
+│   USER UPLOADS CSV │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FILE TYPE CHECKING │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ COLUMN VALIDATION  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ DATA CLEANING      │
+│ • Remove Nulls     │
+│ • Normalize Data   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ DUPLICATE CHECKING │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ STORE IN DATABASE  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ TRIGGER AI ENGINE  │
+└────────────────────┘
+```
+
+---
+
+# 5. AI PROCESSING PIPELINE FLOWCHART
+
+```text id="tmjlwm"
+┌────────────────────┐
+│   RAW STUDENT DATA │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FEATURE EXTRACTION │
+│ Attendance          │
+│ Marks               │
+│ Assignments         │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ ANALYTICS ENGINE   │
+│ Trend Analysis     │
+│ Risk Analysis      │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ ML PREDICTION      │
+│ Future Scores      │
+│ Failure Probability│
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ AI INSIGHT ENGINE  │
+│ Gemini Processing  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FINAL DASHBOARD    │
+│ INTELLIGENCE DATA  │
+└────────────────────┘
+```
+
+---
+
+# 6. MACHINE LEARNING FLOWCHART
+
+```text id="rkmjlwm"
+┌────────────────────┐
+│ STUDENT DATA INPUT │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ DATA PREPROCESSING │
+│ Cleaning            │
+│ Normalization       │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FEATURE ENGINEERING│
+│ Attendance %        │
+│ Avg Marks           │
+│ Trend Score         │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ MODEL TRAINING     │
+│ Linear Regression  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ PREDICTION ENGINE  │
+│ Predicted Scores   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ RISK CLASSIFICATION│
+│ Safe / Moderate /  │
+│ High Risk          │
+└────────────────────┘
+```
+
+---
+
+# 7. CHATBOT FLOWCHART
+
+```text id="0ps80x"
+┌────────────────────┐
+│ USER ENTERS QUERY  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ INTENT DETECTION   │
+│ Risk? Prediction?  │
+│ Insights?          │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FETCH RELEVANT     │
+│ STUDENT DATA       │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ RAG CONTEXT BUILD  │
+│ FAISS Retrieval    │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ GEMINI AI PROCESS  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ AI RESPONSE FORMAT │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ RESPONSE DISPLAYED │
+└────────────────────┘
+```
+
+---
+
+# 8. RAG PIPELINE FLOWCHART
+
+```text id="3ozl6z"
+┌────────────────────┐
+│ STUDENT DATABASE   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ TEXT CONVERSION    │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ EMBEDDING CREATION │
+│ SentenceTransformers│
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ STORE IN FAISS DB  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ USER QUERY         │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ VECTOR SEARCH      │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ CONTEXT RETRIEVAL  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ GEMINI RESPONSE    │
+└────────────────────┘
+```
+
+---
+
+# 9. DASHBOARD DATA FLOWCHART
+
+```text id="o2hf1k"
+┌────────────────────┐
+│ DATABASE RECORDS   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ AGGREGATION ENGINE │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ KPI CALCULATIONS   │
+│ Avg Marks          │
+│ Attendance         │
+│ Risk Count         │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ CHART DATA FORMAT  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ REACT DASHBOARD UI │
+└────────────────────┘
+```
+
+---
+
+# 10. REPORT GENERATION FLOWCHART
+
+```text id="jlwm7g"
+┌────────────────────┐
+│ USER REQUESTS PDF  │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ FETCH ANALYTICS    │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ GENERATE AI SUMMARY│
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ CREATE CHARTS      │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ BUILD PDF REPORT   │
+└────────────────────┘
+           │
+           ▼
+┌────────────────────┐
+│ EXPORT DOWNLOAD    │
+└────────────────────┘
+```
+
+---
+
+# 11. COMPLETE DEPLOYMENT FLOWCHART
+
+```text id="83qqo8"
+               ┌────────────────┐
+               │   USER BROWSER │
+               └────────┬───────┘
+                        │
+                        ▼
+          ┌────────────────────────┐
+          │ FRONTEND (VERCEL)      │
+          │ React + Tailwind       │
+          └──────────┬─────────────┘
+                     │ API Calls
+                     ▼
+          ┌────────────────────────┐
+          │ BACKEND (RENDER)       │
+          │ Express + Node.js      │
+          └───────┬───────┬────────┘
+                  │       │
+        ┌─────────┘       └──────────┐
+        ▼                            ▼
+
+┌─────────────────┐        ┌─────────────────┐
+│ MongoDB Atlas   │        │ Python AI Server│
+└─────────────────┘        └────────┬────────┘
+                                     │
+                           ┌─────────┼─────────┐
+                           ▼         ▼         ▼
+
+                    ┌──────────┐ ┌────────┐ ┌────────┐
+                    │ Gemini AI│ │ FAISS  │ │ ML     │
+                    └──────────┘ └────────┘ └────────┘
+```
+
+---
+
+# 12. FINAL SYSTEM EXECUTION FLOW
+
+```text id="jlwm3m"
+Student Data Uploaded
+        ↓
+Validation Engine
+        ↓
+MongoDB Storage
+        ↓
+AI Pipeline Triggered
+        ↓
+Analytics Generation
+        ↓
+Prediction Execution
+        ↓
+Risk Detection
+        ↓
+AI Insight Creation
+        ↓
+Dashboard Visualization
+        ↓
+Chatbot Interaction
+        ↓
+Report Generation
+```
+
+---
+
+# FINAL HACKATHON IMPACT
+
+These flowcharts make your project look:
+
+* enterprise-grade
+* scalable
+* AI-first
+* professionally engineered
+
+Judges will think:
+
+> “This team actually understands production architecture.”

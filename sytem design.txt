@@ -1,0 +1,931 @@
+# GradeGenie — Complete System Design
+
+# Smart Student Performance Analyzer
+
+---
+
+# 1. SYSTEM OVERVIEW
+
+## Product Vision
+
+GradeGenie is an AI-powered academic intelligence platform that:
+
+* ingests academic data
+* analyzes student performance
+* predicts academic risks
+* generates AI insights
+* enables conversational querying
+* provides institutional intelligence
+
+The system transforms:
+
+```text id="txu1m7"
+Raw Academic Data
+        ↓
+AI Processing
+        ↓
+Predictive Intelligence
+        ↓
+Actionable Recommendations
+```
+
+---
+
+# 2. HIGH LEVEL ARCHITECTURE
+
+# COMPLETE SYSTEM FLOW
+
+```text id="s7mrji"
+                    ┌────────────────────┐
+                    │     React Frontend │
+                    │   (Dashboard UI)   │
+                    └─────────┬──────────┘
+                              │
+                              │ REST API Calls
+                              │
+                    ┌─────────▼──────────┐
+                    │   Express Backend  │
+                    │    API Gateway     │
+                    └─────────┬──────────┘
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ▼                     ▼                     ▼
+
+┌───────────────┐   ┌────────────────┐   ┌─────────────────┐
+│ MongoDB       │   │ Python AI      │   │ File Storage     │
+│ Database      │   │ Service        │   │ CSV/XLSX         │
+└───────────────┘   └────────────────┘   └─────────────────┘
+                             │
+        ┌────────────────────┼────────────────────┐
+        │                    │                    │
+        ▼                    ▼                    ▼
+
+┌──────────────┐   ┌────────────────┐   ┌────────────────┐
+│ Gemini API   │   │ ML Engine      │   │ RAG Pipeline   │
+│ LLM          │   │ scikit-learn   │   │ FAISS + LC     │
+└──────────────┘   └────────────────┘   └────────────────┘
+```
+
+---
+
+# 3. SYSTEM COMPONENTS
+
+# CORE COMPONENTS
+
+| Component   | Responsibility    |
+| ----------- | ----------------- |
+| Frontend    | UI/UX             |
+| Backend API | Business logic    |
+| Database    | Store records     |
+| AI Service  | AI processing     |
+| ML Engine   | Predictions       |
+| RAG Engine  | Context retrieval |
+| Gemini      | AI responses      |
+
+---
+
+# 4. FRONTEND SYSTEM DESIGN
+
+# TECHNOLOGY
+
+| Layer      | Technology  |
+| ---------- | ----------- |
+| Framework  | React       |
+| Build Tool | Vite        |
+| Styling    | TailwindCSS |
+| State      | Context API |
+| Charts     | Recharts    |
+| HTTP       | Axios       |
+
+---
+
+# FRONTEND ARCHITECTURE
+
+```text id="kz8ztg"
+Pages
+   ↓
+Components
+   ↓
+Hooks
+   ↓
+Services
+   ↓
+Backend APIs
+```
+
+---
+
+# FRONTEND MODULES
+
+# A. Dashboard Module
+
+## Responsibilities
+
+* analytics rendering
+* KPI visualization
+* chart rendering
+* AI insight display
+
+---
+
+# B. Student Module
+
+## Responsibilities
+
+* student table
+* filters
+* profile pages
+* performance analytics
+
+---
+
+# C. Chatbot Module
+
+## Responsibilities
+
+* conversation UI
+* prompt suggestions
+* AI responses
+* message rendering
+
+---
+
+# D. Upload Module
+
+## Responsibilities
+
+* CSV upload
+* validation preview
+* upload progress
+* error display
+
+---
+
+# E. Prediction Module
+
+## Responsibilities
+
+* prediction visualization
+* risk display
+* forecasting graphs
+
+---
+
+# 5. BACKEND SYSTEM DESIGN
+
+# TECHNOLOGY
+
+| Layer          | Technology     |
+| -------------- | -------------- |
+| Runtime        | Node.js        |
+| Framework      | Express        |
+| ODM            | Mongoose       |
+| Authentication | JWT (optional) |
+| Validation     | Joi/Zod        |
+
+---
+
+# BACKEND ARCHITECTURE
+
+```text id="a0nkn7"
+Routes
+   ↓
+Controllers
+   ↓
+Services
+   ↓
+Database / AI Service
+```
+
+---
+
+# WHY THIS DESIGN?
+
+Prevents:
+
+* spaghetti code
+* crashes
+* circular dependencies
+* duplicated logic
+
+---
+
+# BACKEND LAYERS
+
+# 1. ROUTES LAYER
+
+## Purpose
+
+Expose API endpoints.
+
+---
+
+# Example
+
+```text id="1dk9cc"
+POST /api/upload
+GET /api/students
+POST /api/chat
+```
+
+---
+
+# Responsibilities
+
+* request mapping
+* middleware binding
+* route organization
+
+---
+
+# NEVER:
+
+* put AI logic here
+* put DB logic here
+
+---
+
+# 2. CONTROLLER LAYER
+
+## Purpose
+
+Handle requests/responses.
+
+---
+
+# Responsibilities
+
+* receive request
+* validate request
+* call services
+* send response
+
+---
+
+# Example Flow
+
+```text id="bdv8bx"
+Request
+   ↓
+Controller
+   ↓
+Service
+   ↓
+Response
+```
+
+---
+
+# 3. SERVICE LAYER
+
+MOST IMPORTANT.
+
+---
+
+# Responsibilities
+
+* business logic
+* analytics logic
+* AI orchestration
+* prediction handling
+
+---
+
+# Example Services
+
+| Service           | Purpose        |
+| ----------------- | -------------- |
+| uploadService     | CSV handling   |
+| analyticsService  | metrics        |
+| chatbotService    | AI interaction |
+| predictionService | ML             |
+| insightService    | summaries      |
+
+---
+
+# 4. DATABASE LAYER
+
+## Responsibilities
+
+* CRUD operations
+* indexing
+* queries
+* aggregation
+
+---
+
+# 6. DATABASE SYSTEM DESIGN
+
+# DATABASE
+
+## MongoDB
+
+Why?
+
+* flexible schema
+* fast development
+* JSON structure
+* hackathon-friendly
+
+---
+
+# COLLECTION ARCHITECTURE
+
+```text id="4ikj0t"
+students
+subjects
+predictions
+insights
+chat_history
+uploads
+```
+
+---
+
+# STUDENT COLLECTION
+
+```js id="m7qhgm"
+{
+  _id,
+  name,
+  rollNo,
+  className,
+  attendance,
+  department,
+  semester,
+  subjects: [],
+  assignments: [],
+  createdAt
+}
+```
+
+---
+
+# SUBJECT STRUCTURE
+
+```js id="u9mct9"
+{
+  subjectName,
+  marks,
+  internalMarks,
+  attendance
+}
+```
+
+---
+
+# PREDICTIONS COLLECTION
+
+```js id="u5u4m3"
+{
+  studentId,
+  predictedScore,
+  riskLevel,
+  confidence,
+  generatedAt
+}
+```
+
+---
+
+# INSIGHTS COLLECTION
+
+```js id="yq4az5"
+{
+  type,
+  title,
+  description,
+  severity,
+  generatedAt
+}
+```
+
+---
+
+# CHAT HISTORY COLLECTION
+
+```js id="8x8j70"
+{
+  userQuery,
+  aiResponse,
+  timestamp
+}
+```
+
+---
+
+# DATABASE INDEXING
+
+VERY IMPORTANT.
+
+---
+
+# INDEXES
+
+| Field       | Purpose      |
+| ----------- | ------------ |
+| rollNo      | fast search  |
+| className   | filtering    |
+| riskLevel   | risk queries |
+| generatedAt | sorting      |
+
+---
+
+# 7. AI SERVICE DESIGN
+
+MOST IMPORTANT COMPONENT.
+
+---
+
+# WHY SEPARATE AI SERVICE?
+
+Because AI systems become:
+
+* huge
+* unstable
+* dependency-heavy
+
+Separate AI service:
+
+* isolates failures
+* improves stability
+* easier debugging
+
+---
+
+# AI SERVICE ARCHITECTURE
+
+```text id="8smwbq"
+Backend Request
+      ↓
+AI Gateway
+      ↓
+Prompt Builder
+      ↓
+Context Retrieval
+      ↓
+Gemini Processing
+      ↓
+Response Formatter
+```
+
+---
+
+# AI MODULES
+
+| Module                 | Purpose             |
+| ---------------------- | ------------------- |
+| Prompt Builder         | prompt generation   |
+| RAG Engine             | context retrieval   |
+| Recommendation Engine  | suggestions         |
+| Insight Generator      | summaries           |
+| Prediction Interpreter | explain predictions |
+
+---
+
+# 8. RAG SYSTEM DESIGN
+
+# PURPOSE
+
+Prevent hallucinations.
+
+Ensure AI uses:
+REAL student data.
+
+---
+
+# RAG FLOW
+
+```text id="5s9w69"
+User Query
+     ↓
+Embedding Creation
+     ↓
+Vector Search
+     ↓
+Relevant Context Retrieval
+     ↓
+Prompt Injection
+     ↓
+Gemini Response
+```
+
+---
+
+# RAG COMPONENTS
+
+| Component  | Technology           |
+| ---------- | -------------------- |
+| Embeddings | SentenceTransformers |
+| Vector DB  | FAISS                |
+| Framework  | LangChain            |
+
+---
+
+# VECTOR STORAGE FLOW
+
+```text id="3ulz5m"
+Student Data
+      ↓
+Text Chunking
+      ↓
+Embedding Generation
+      ↓
+FAISS Storage
+```
+
+---
+
+# EXAMPLE VECTOR DOCUMENT
+
+```text id="h9efsd"
+Rahul:
+Attendance: 58%
+Maths: 42
+Science: 71
+Trend: Declining
+```
+
+---
+
+# 9. MACHINE LEARNING SYSTEM DESIGN
+
+# PURPOSE
+
+Predict:
+
+* final scores
+* academic risks
+* performance decline
+
+---
+
+# ML FLOW
+
+```text id="l67w4g"
+Raw Data
+    ↓
+Cleaning
+    ↓
+Feature Engineering
+    ↓
+Model Training
+    ↓
+Prediction
+    ↓
+Risk Classification
+```
+
+---
+
+# FEATURES USED
+
+| Feature           | Importance |
+| ----------------- | ---------- |
+| Attendance        | High       |
+| Assignment Scores | High       |
+| Internal Marks    | High       |
+| Trend History     | Medium     |
+
+---
+
+# INITIAL MODEL
+
+## Linear Regression
+
+Prediction Formula:
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"y = mx + b"}}
+
+---
+
+# FUTURE MODELS
+
+| Model           | Purpose             |
+| --------------- | ------------------- |
+| Random Forest   | better accuracy     |
+| XGBoost         | advanced prediction |
+| Neural Networks | deep learning       |
+
+---
+
+# 10. ANALYTICS ENGINE DESIGN
+
+# RESPONSIBILITIES
+
+* attendance analytics
+* subject trends
+* weak student detection
+* institutional metrics
+
+---
+
+# ANALYTICS FLOW
+
+```text id="u7l8y7"
+MongoDB Data
+      ↓
+Aggregation Pipeline
+      ↓
+Statistical Analysis
+      ↓
+Visualization Data
+```
+
+---
+
+# KPI ENGINE
+
+Calculates:
+
+* average marks
+* attendance %
+* risk distribution
+* pass/fail ratio
+
+---
+
+# 11. CHATBOT SYSTEM DESIGN
+
+MOST IMPORTANT FEATURE.
+
+---
+
+# CHATBOT FLOW
+
+```text id="mjlwmh"
+User Message
+      ↓
+Intent Detection
+      ↓
+Data Retrieval
+      ↓
+Context Building
+      ↓
+Gemini Processing
+      ↓
+AI Response
+```
+
+---
+
+# CHATBOT INTENTS
+
+| Intent               | Example          |
+| -------------------- | ---------------- |
+| Risk Query           | weak students    |
+| Prediction Query     | predicted scores |
+| Analytics Query      | attendance trend |
+| Recommendation Query | improvement plan |
+
+---
+
+# PROMPT ENGINEERING
+
+# SYSTEM PROMPT
+
+```text id="9qvkf5"
+You are GradeGenie AI,
+an academic intelligence assistant.
+
+Use only retrieved academic data.
+
+Provide concise, intelligent,
+actionable academic insights.
+```
+
+---
+
+# 12. REPORT GENERATION SYSTEM
+
+# FLOW
+
+```text id="0mjlwm"
+Database Data
+      ↓
+AI Summary Generation
+      ↓
+Chart Rendering
+      ↓
+PDF Assembly
+      ↓
+Export
+```
+
+---
+
+# REPORT CONTENT
+
+* student overview
+* charts
+* predictions
+* recommendations
+* AI insights
+
+---
+
+# 13. SECURITY DESIGN
+
+# SECURITY GOALS
+
+* prevent API abuse
+* protect data
+* secure AI keys
+
+---
+
+# SECURITY COMPONENTS
+
+| Security      | Implementation  |
+| ------------- | --------------- |
+| API Keys      | .env            |
+| Validation    | Joi/Zod         |
+| Sanitization  | middleware      |
+| Rate Limiting | Express limiter |
+
+---
+
+# NEVER:
+
+* expose Gemini key
+* expose DB URL
+* trust CSV directly
+
+---
+
+# 14. SCALABILITY DESIGN
+
+# CURRENT SCALE
+
+Supports:
+
+* 10k+ records
+
+---
+
+# FUTURE SCALING
+
+## Upgrade Path
+
+```text id="o2v8xw"
+SQLite
+   ↓
+MongoDB Atlas
+   ↓
+Redis Cache
+   ↓
+Kubernetes
+```
+
+---
+
+# 15. ERROR HANDLING DESIGN
+
+VERY IMPORTANT.
+
+---
+
+# GLOBAL ERROR FLOW
+
+```text id="zfl4vz"
+Error
+   ↓
+Middleware Catch
+   ↓
+Log Error
+   ↓
+Safe Response
+```
+
+---
+
+# EXAMPLES
+
+```text id="kp4y9h"
+CSV format invalid
+```
+
+```text id="llr3nq"
+Prediction engine unavailable
+```
+
+---
+
+# NEVER:
+
+* crash frontend
+* expose stack traces
+
+---
+
+# 16. DEPLOYMENT DESIGN
+
+# FRONTEND
+
+Deploy:
+
+* Vercel
+
+---
+
+# BACKEND
+
+Deploy:
+
+* Render
+
+---
+
+# AI SERVICE
+
+Deploy:
+
+* Railway / Render
+
+---
+
+# DATABASE
+
+Use:
+
+* MongoDB Atlas
+
+---
+
+# DEPLOYMENT FLOW
+
+```text id="pwjlwm"
+Frontend (Vercel)
+       ↓
+Backend API (Render)
+       ↓
+MongoDB Atlas
+       ↓
+AI Service
+       ↓
+Gemini API
+```
+
+---
+
+# 17. PERFORMANCE OPTIMIZATION
+
+# FRONTEND
+
+* lazy loading
+* memoization
+* pagination
+
+---
+
+# BACKEND
+
+* indexing
+* caching
+* aggregation pipelines
+
+---
+
+# AI
+
+* response caching
+* prompt optimization
+* chunk retrieval limits
+
+---
+
+# 18. FINAL SYSTEM EXPERIENCE
+
+The COMPLETE system should feel like:
+
+```text id="7wpg7q"
+Academic Data
+      ↓
+AI Processing
+      ↓
+Pattern Detection
+      ↓
+Risk Intelligence
+      ↓
+Predictive Analytics
+      ↓
+Conversational Insights
+      ↓
+Institutional Decision Making
+```
+
+---
+
+# FINAL JUDGE IMPRESSION
+
+Judges should think:
+
+> “This is a deployable AI SaaS platform.”
+
+> “This team understands:
+> AI,
+> system design,
+> analytics,
+> UX,
+> and real-world scalability.”
