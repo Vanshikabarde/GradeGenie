@@ -7,7 +7,7 @@ const getPrediction = async (req, res, next) => {
     // const student = await Student.findById(req.params.id);
     
     // Call Python AI Service
-    const aiResponse = await axios.post(`${AI_SERVICE_URL}/api/predict`, {
+    const aiResponse = await axios.post(`${'https://gradegenie-ai.onrender.com'}/api/predict`, {
       attendance: 75, // placeholder
       marks: 60      // placeholder
     });
